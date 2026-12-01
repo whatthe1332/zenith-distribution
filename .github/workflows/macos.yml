@@ -38,11 +38,13 @@ jobs:
           node -e "const fs=require('fs'),c=require('crypto'),a=require('assert/strict');const m=JSON.parse(fs.readFileSync('launcher-build/source.json'));const b=Buffer.concat(m.parts.map(p=>{a.match(p,/^source-[0-9]+[.]part$/);return fs.readFileSync('launcher-build/'+p)}));a.equal(c.createHash('sha256').update(b).digest('hex'),m.sha256);fs.writeFileSync(process.env.RUNNER_TEMP+'/zenith-source.zip',b)"
           mkdir -p "$RUNNER_TEMP/zenith-launcher"
           unzip -q "$RUNNER_TEMP/zenith-source.zip" -d "$RUNNER_TEMP/zenith-launcher"
-          node "$RUNNER_TEMP/zenith-launcher/scripts/restore-build-assets.cjs" launcher-build/source.json "$RUNNER_TEMP/zenith-launcher"
           echo "LAUNCHER_SOURCE=$RUNNER_TEMP/zenith-launcher" >> "$GITHUB_ENV"
       - name: Install dependencies
         working-directory: ${{ env.LAUNCHER_SOURCE }}
         run: npm ci
+      - name: Restore verified public artwork
+        working-directory: ${{ env.LAUNCHER_SOURCE }}
+        run: node scripts/restore-build-assets.cjs "$GITHUB_WORKSPACE/launcher-build/source.json" "$LAUNCHER_SOURCE"
       - name: Verify macOS launch prerequisites
         working-directory: ${{ env.LAUNCHER_SOURCE }}
         run: |
