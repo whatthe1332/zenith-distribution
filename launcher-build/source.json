@@ -1,0 +1,57 @@
+{
+  "version": "1.2.17",
+  "files": 172,
+  "bytes": 10912041,
+  "sha256": "ce1e8797aa662a45a1385bccff5ad05d1102cacea471c3f7caad41d2f038f588",
+  "externalAssets": [
+    {
+      "path": "app/assets/images/backgrounds/0.jpg",
+      "sha256": "9b99e0a9dc6e7f7c52109bcb070fbde45ac8967931fa9a6565920474f0cbb372",
+      "url": "https://raw.githubusercontent.com/sharkz-dev/minemon-launcher/7976ae30ecc009c01ad04deff4e657e27213c894/app/assets/images/backgrounds/0.jpg"
+    },
+    {
+      "path": "app/assets/images/backgrounds/1.jpg",
+      "sha256": "784b3634a6f98381651284d17b6fe8e70ea173750a213743e5821532660298fe",
+      "url": "https://raw.githubusercontent.com/sharkz-dev/minemon-launcher/7976ae30ecc009c01ad04deff4e657e27213c894/app/assets/images/backgrounds/1.jpg"
+    },
+    {
+      "path": "app/assets/images/backgrounds/2.jpg",
+      "sha256": "041ff818a03e0113180b57d94f05383a1c7d9cdcf294676afb51ec3e77d67b70",
+      "url": "https://raw.githubusercontent.com/sharkz-dev/minemon-launcher/7976ae30ecc009c01ad04deff4e657e27213c894/app/assets/images/backgrounds/2.jpg"
+    },
+    {
+      "path": "app/assets/images/backgrounds/5.jpg",
+      "sha256": "761db414ded4b80c8b7cffe78f2ec969b567a2d8900aba804f1ed6d6299a7155",
+      "url": "https://raw.githubusercontent.com/sharkz-dev/minemon-launcher/7976ae30ecc009c01ad04deff4e657e27213c894/app/assets/images/backgrounds/5.jpg"
+    },
+    {
+      "path": "app/assets/images/backgrounds/6.jpg",
+      "sha256": "d773b31f85111135150fd159153c742a125b2d15591e9c4a4307d99d5a03c44b",
+      "url": "https://raw.githubusercontent.com/sharkz-dev/minemon-launcher/7976ae30ecc009c01ad04deff4e657e27213c894/app/assets/images/backgrounds/6.jpg"
+    },
+    {
+      "path": "app/assets/images/backgrounds/7.jpg",
+      "sha256": "127175a1f62fea4cd1f79359c88b83c7c0cde90d740390a9c7ac70808c489ec4",
+      "url": "https://raw.githubusercontent.com/sharkz-dev/minemon-launcher/7976ae30ecc009c01ad04deff4e657e27213c894/app/assets/images/backgrounds/7.jpg"
+    },
+    {
+      "path": "app/assets/images/LoadingText.png",
+      "sha256": "c25a08de2b77136c5584e248408913024db58277930ab9e823ef6d332b7ae5b9",
+      "url": "https://raw.githubusercontent.com/sharkz-dev/minemon-launcher/7976ae30ecc009c01ad04deff4e657e27213c894/app/assets/images/LoadingText.png"
+    }
+  ],
+  "upstreamCommit": "7976ae30ecc009c01ad04deff4e657e27213c894",
+  "parts": [
+    "source-001.part",
+    "source-002.part",
+    "source-003.part",
+    "source-004.part",
+    "source-005.part",
+    "source-006.part",
+    "source-007.part",
+    "source-008.part",
+    "source-009.part",
+    "source-010.part",
+    "source-011.part"
+  ]
+}

@@ -1,0 +1,109 @@
+name: Build Zenith for macOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'launcher-build/**'
+      - '.github/workflows/macos.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zenith-macos-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15-intel
+            arch: x64
+          - runner: macos-15
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Extract verified launcher build input
+        shell: bash
+        run: |
+          node -e "const fs=require('fs'),c=require('crypto'),a=require('assert/strict');const m=JSON.parse(fs.readFileSync('launcher-build/source.json'));const b=Buffer.concat(m.parts.map(p=>{a.match(p,/^source-[0-9]+[.]part$/);return fs.readFileSync('launcher-build/'+p)}));a.equal(c.createHash('sha256').update(b).digest('hex'),m.sha256);fs.writeFileSync(process.env.RUNNER_TEMP+'/zenith-source.zip',b)"
+          mkdir -p "$RUNNER_TEMP/zenith-launcher"
+          unzip -q "$RUNNER_TEMP/zenith-source.zip" -d "$RUNNER_TEMP/zenith-launcher"
+          node "$RUNNER_TEMP/zenith-launcher/scripts/restore-build-assets.cjs" launcher-build/source.json "$RUNNER_TEMP/zenith-launcher"
+          echo "LAUNCHER_SOURCE=$RUNNER_TEMP/zenith-launcher" >> "$GITHUB_ENV"
+      - name: Install dependencies
+        working-directory: ${{ env.LAUNCHER_SOURCE }}
+        run: npm ci
+      - name: Verify macOS launch prerequisites
+        working-directory: ${{ env.LAUNCHER_SOURCE }}
+        run: |
+          npm run check:mac
+          npm run check:launch
+          npm run check:ram
+      - name: Start the actual launcher with an isolated profile
+        working-directory: ${{ env.LAUNCHER_SOURCE }}
+        run: npm run check:startup
+      - name: Build DMG and ZIP on native hardware
+        working-directory: ${{ env.LAUNCHER_SOURCE }}
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder build --mac --${{ matrix.arch }} --publish never --config electron-builder.macos.yml
+      - name: Check app bundle and code signature
+        working-directory: ${{ env.LAUNCHER_SOURCE }}
+        shell: bash
+        run: |
+          APP="$(find dist -maxdepth 2 -name 'Zenith Launcher.app' -type d -print -quit)"
+          test -n "$APP"
+          test -f "$APP/Contents/Resources/app.asar"
+          test -f "$APP/Contents/Resources/libraries/java/PackXZExtract.jar"
+          codesign --verify --deep --strict "$APP"
+          file "$APP/Contents/MacOS/Zenith Launcher"
+          mkdir -p upload
+          cp dist/*.dmg dist/*.zip upload/
+          (cd upload && shasum -a 256 * > SHA256-${{ matrix.arch }}.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zenith-macos-${{ matrix.arch }}
+          path: ${{ env.LAUNCHER_SOURCE }}/upload/*
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: zenith-macos-*
+          path: release-assets
+          merge-multiple: true
+      - name: Publish macOS preview without changing Windows releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          cat > notes.md <<'NOTES'
+          Zenith Launcher for macOS: choose arm64 for Apple Silicon or x64 for Intel.
+
+          Open the DMG and drag Zenith Launcher into Applications. These initial builds use ad-hoc code signing and are not notarized by Apple. If macOS blocks the app, review it in System Settings > Privacy & Security > Open Anyway. Do not disable Gatekeeper globally.
+
+          Game mods and resource packs update through the existing Zenith distribution. Java 21 is downloaded for the Mac's CPU when needed.
+
+          Both builds passed native macOS launcher startup and packaging checks. Joining the Minecraft server still needs testing on a player's Mac. This preview does not change the Windows release channel.
+          NOTES
+          if ! gh release view v1.2.17 >/dev/null 2>&1; then
+            gh release create v1.2.17 --title 'Zenith Launcher 1.2.17 for macOS' --prerelease --notes-file notes.md
+          fi
+          gh release upload v1.2.17 release-assets/* --clobber
