@@ -53,5 +53,15 @@
     "source-009.part",
     "source-010.part",
     "source-011.part"
+  ],
+  "overrides": [
+    {
+      "path": "package.json",
+      "sha256": "0f229bbf91b61e01e0dcc1a93a8c50da642b132cc261a5096cb8eba3b7479b76"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "5e2be6e8f12ea1b83a623f6189125e246eddbffe95f89f3caa4df15fbb6ff62b"
+    }
   ]
 }

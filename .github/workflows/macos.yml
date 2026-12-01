@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: zenith-macos-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -41,7 +41,9 @@ jobs:
           echo "LAUNCHER_SOURCE=$RUNNER_TEMP/zenith-launcher" >> "$GITHUB_ENV"
       - name: Install dependencies
         working-directory: ${{ env.LAUNCHER_SOURCE }}
-        run: npm ci
+        run: |
+          node -e "const fs=require('fs'),c=require('crypto'),a=require('assert/strict'),p=process.env.GITHUB_WORKSPACE+'/launcher-build/';const m=JSON.parse(fs.readFileSync(p+'source.json'));for(const f of m.overrides){a.ok(['package.json','package-lock.json'].includes(f.path));const b=fs.readFileSync(p+f.path);a.equal(c.createHash('sha256').update(b).digest('hex'),f.sha256);fs.writeFileSync(f.path,b)}"
+          npm ci
       - name: Restore verified public artwork
         working-directory: ${{ env.LAUNCHER_SOURCE }}
         run: node scripts/restore-build-assets.cjs "$GITHUB_WORKSPACE/launcher-build/source.json" "$LAUNCHER_SOURCE"
