@@ -48,6 +48,7 @@ jobs:
       - name: Verify macOS launch prerequisites
         working-directory: ${{ env.LAUNCHER_SOURCE }}
         run: |
+          mkdir -p dist
           npm run check:mac
           npm run check:launch
           npm run check:ram
