@@ -23,7 +23,7 @@ jobs:
         include:
           - runner: macos-15-intel
             arch: x64
-          - runner: macos-15
+          - runner: macos-latest
             arch: arm64
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 35
@@ -61,7 +61,7 @@ jobs:
         working-directory: ${{ env.LAUNCHER_SOURCE }}
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-        run: npx electron-builder build --mac --${{ matrix.arch }} --publish never --config electron-builder.macos.yml
+        run: npx electron-builder build --mac dmg zip --${{ matrix.arch }} --publish never --config electron-builder.macos.yml
       - name: Check app bundle and code signature
         working-directory: ${{ env.LAUNCHER_SOURCE }}
         shell: bash
@@ -73,14 +73,14 @@ jobs:
           codesign --verify --deep --strict "$APP"
           file "$APP/Contents/MacOS/Zenith Launcher"
           mkdir -p upload
-          cp dist/*.dmg dist/*.zip upload/
+          cp dist/*-${{ matrix.arch }}.dmg dist/*-${{ matrix.arch }}.zip upload/
           (cd upload && shasum -a 256 * > SHA256-${{ matrix.arch }}.txt)
       - uses: actions/upload-artifact@v4
         with:
           name: zenith-macos-${{ matrix.arch }}
           path: ${{ env.LAUNCHER_SOURCE }}/upload/*
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 1
 
   publish:
     needs: build
