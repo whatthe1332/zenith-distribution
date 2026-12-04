@@ -11,7 +11,7 @@
       "name": "Zenith",
       "description": "Zenith Cobblemon Adventure",
       "icon": "https://i.ibb.co/Q7NH0jfb/svicon256.png",
-      "version": "1.0.14",
+      "version": "1.0.15",
       "address": "79.127.235.181:19004",
       "minecraftVersion": "1.21.1",
       "discord": {
@@ -446,14 +446,14 @@
           }
         },
         {
-          "id": "name.modid:cobblemon-battle-extras:1.0.5@jar",
+          "id": "name.modid:cobblemon-battle-extras:1.0.8@jar",
           "name": "Cobblemon Battle Ultra",
           "type": "FabricMod",
           "artifact": {
-            "size": 2464039,
-            "MD5": "2bc8035acc596921d0fc66156476d570",
-            "url": "https://pub-70acbf64dad74758a05824c97a66b1dd.r2.dev/servers/Zenith-1.21.1/releases/1.0.11/fabricmods/required/BULib.jar",
-            "path": "zenith/releases/1.0.11/cobblemon-battle-extras/BULib.jar"
+            "size": 2478737,
+            "MD5": "54eb80907acb498baeb14053c164d757",
+            "url": "https://pub-70acbf64dad74758a05824c97a66b1dd.r2.dev/servers/Zenith-1.21.1/releases/1.0.15/fabricmods/required/BULib.jar",
+            "path": "zenith/releases/1.0.15/cobblemon-battle-extras/BULib.jar"
           }
         },
         {
@@ -579,25 +579,25 @@
           }
         },
         {
-          "id": "com.cobbleserverutils:cobbleserverutils:2.2-zenith-v15-test@jar",
-          "name": "CobbleGacha Zenith V15 Command Rewards TEST",
+          "id": "com.cobbleserverutils:cobbleserverutils:2.2-zenith-v16.1-test@jar",
+          "name": "CobbleGacha Zenith V16.1 Unlimited Limited TEST",
           "type": "FabricMod",
           "artifact": {
-            "size": 34636380,
-            "MD5": "55f3ba71ad46be82b42b52222a794592",
-            "url": "https://pub-70acbf64dad74758a05824c97a66b1dd.r2.dev/servers/Zenith-1.21.1/releases/1.0.12/fabricmods/required/CobbleGacha-Expanded-2.2.jar",
-            "path": "zenith/releases/1.0.12/cobbleserverutils/CobbleGacha-Expanded-2.2.jar"
+            "size": 34646649,
+            "MD5": "4f30f6f4f20a8736dc173295b837e527",
+            "url": "https://pub-70acbf64dad74758a05824c97a66b1dd.r2.dev/servers/Zenith-1.21.1/releases/1.0.15/fabricmods/required/CobbleGacha-Expanded-2.2.jar",
+            "path": "zenith/releases/1.0.15/cobbleserverutils/CobbleGacha-Expanded-2.2.jar"
           }
         },
         {
-          "id": "ludichat.cobbreeding:cobbreeding:2.4.0-zenith.3@jar",
+          "id": "ludichat.cobbreeding:cobbreeding:2.4.0-zenith.4@jar",
           "name": "Cobbreeding – Zenith Edition",
           "type": "FabricMod",
           "artifact": {
-            "size": 581931,
-            "MD5": "f2bc974437600a2c57de2f5bdfeec315",
-            "url": "https://pub-70acbf64dad74758a05824c97a66b1dd.r2.dev/servers/Zenith-1.21.1/releases/1.0.7/fabricmods/required/Cobbreeding-fabric-2.4.0-zenith.jar",
-            "path": "zenith/releases/1.0.7/cobbreeding/Cobbreeding-fabric-2.4.0-zenith.jar"
+            "size": 583354,
+            "MD5": "54e18b591032857cda2250807ff94272",
+            "url": "https://pub-70acbf64dad74758a05824c97a66b1dd.r2.dev/servers/Zenith-1.21.1/releases/1.0.15/fabricmods/required/Cobbreeding-fabric-2.4.0-zenith.jar",
+            "path": "zenith/releases/1.0.15/cobbreeding/Cobbreeding-fabric-2.4.0-zenith.jar"
           }
         },
         {
@@ -1116,14 +1116,14 @@
           }
         },
         {
-          "id": "zenith.fabricmod:pokespatula:0.6.11-zenith-backport.4@jar",
+          "id": "zenith.fabricmod:pokespatula:0.6.11-zenith-backport.5@jar",
           "name": "Zenith Pokémon TFT",
           "type": "FabricMod",
           "artifact": {
-            "size": 513980,
-            "MD5": "4548c2303a2bb613be25ce3d4a71d03d",
-            "url": "https://pub-70acbf64dad74758a05824c97a66b1dd.r2.dev/servers/Zenith-1.21.1/releases/1.0.13/fabricmods/required/TFTClient.jar",
-            "path": "zenith/releases/1.0.13/pokespatula/TFTClient.jar"
+            "size": 518547,
+            "MD5": "47508531b3f87b37e33ada544df0e1b1",
+            "url": "https://pub-70acbf64dad74758a05824c97a66b1dd.r2.dev/servers/Zenith-1.21.1/releases/1.0.15/fabricmods/required/TFTClient.jar",
+            "path": "zenith/releases/1.0.15/pokespatula/TFTClient.jar"
           }
         },
         {
@@ -1506,14 +1506,14 @@
           }
         },
         {
-          "id": "zenith.fabricmod:zenith_showdown_client:0.1.22+classic.1@jar",
-          "name": "Zenith Showdown Client UI - Classic",
+          "id": "zenith.fabricmod:zenith_showdown_client:0.2.0+champions.7@jar",
+          "name": "Zenith Showdown Client UI - Champions",
           "type": "FabricMod",
           "artifact": {
-            "size": 654113,
-            "MD5": "7396a32a7fc4a039b94baffc70b4236e",
-            "url": "https://pub-70acbf64dad74758a05824c97a66b1dd.r2.dev/servers/Zenith-1.21.1/releases/1.0.12/fabricmods/required/ShoLib.jar",
-            "path": "zenith/releases/1.0.12/zenith_showdown_client/ShoLib.jar"
+            "size": 10410837,
+            "MD5": "ad6c4887d85a6ec12f4cf8517b8b05bc",
+            "url": "https://pub-70acbf64dad74758a05824c97a66b1dd.r2.dev/servers/Zenith-1.21.1/releases/1.0.15/fabricmods/required/ShoLib.jar",
+            "path": "zenith/releases/1.0.15/zenith_showdown_client/ShoLib.jar"
           }
         },
         {
@@ -1536,6 +1536,17 @@
             "MD5": "28330a6398e8f451d92fdefe59fa27ec",
             "url": "https://pub-70acbf64dad74758a05824c97a66b1dd.r2.dev/servers/Zenith-1.21.1/releases/1.0.3/fabricmods/required/BMLib.jar",
             "path": "zenith/releases/1.0.3/zenithblackmarket_client/BMLib.jar"
+          }
+        },
+        {
+          "id": "zenith.fabricmod:zenithcards:2.9.0@jar",
+          "name": "Zenith Card Games Client",
+          "type": "FabricMod",
+          "artifact": {
+            "size": 582779,
+            "MD5": "d50b4768fc024f5f1e3cdbcbf4b4b091",
+            "url": "https://pub-70acbf64dad74758a05824c97a66b1dd.r2.dev/servers/Zenith-1.21.1/releases/1.0.15/fabricmods/required/CALib.jar",
+            "path": "zenith/releases/1.0.15/zenithcards/CALib.jar"
           }
         },
         {
@@ -1569,6 +1580,17 @@
             "MD5": "6acc8544fcc1f24d761ed62dee0bfc76",
             "url": "https://pub-70acbf64dad74758a05824c97a66b1dd.r2.dev/servers/Zenith-1.21.1/releases/1.0.3/fabricmods/required/ESLib.jar",
             "path": "zenith/releases/1.0.3/zenitheventshop_client/ESLib.jar"
+          }
+        },
+        {
+          "id": "zenith.fabricmod:zenithguilds_client:3.6.20@jar",
+          "name": "Zenith Guilds Client",
+          "type": "FabricMod",
+          "artifact": {
+            "size": 3708906,
+            "MD5": "7cda7a86be41770b9b2c386302640fef",
+            "url": "https://pub-70acbf64dad74758a05824c97a66b1dd.r2.dev/servers/Zenith-1.21.1/releases/1.0.15/fabricmods/required/GULib.jar",
+            "path": "zenith/releases/1.0.15/zenithguilds_client/GULib.jar"
           }
         },
         {
