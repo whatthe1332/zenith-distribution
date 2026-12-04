@@ -11,7 +11,7 @@
       "name": "Zenith",
       "description": "Zenith Cobblemon Adventure",
       "icon": "https://i.ibb.co/Q7NH0jfb/svicon256.png",
-      "version": "1.0.15",
+      "version": "1.0.16",
       "address": "79.127.235.181:19004",
       "minecraftVersion": "1.21.1",
       "discord": {
@@ -1539,14 +1539,14 @@
           }
         },
         {
-          "id": "zenith.fabricmod:zenithcards:2.9.0@jar",
+          "id": "zenith.fabricmod:zenithcards:2.9.1@jar",
           "name": "Zenith Card Games Client",
           "type": "FabricMod",
           "artifact": {
-            "size": 582779,
-            "MD5": "d50b4768fc024f5f1e3cdbcbf4b4b091",
-            "url": "https://pub-70acbf64dad74758a05824c97a66b1dd.r2.dev/servers/Zenith-1.21.1/releases/1.0.15/fabricmods/required/CALib.jar",
-            "path": "zenith/releases/1.0.15/zenithcards/CALib.jar"
+            "size": 582792,
+            "MD5": "43cabf370fdbf7a852996901606dc428",
+            "url": "https://pub-70acbf64dad74758a05824c97a66b1dd.r2.dev/servers/Zenith-1.21.1/releases/1.0.16/fabricmods/required/CALib.jar",
+            "path": "zenith/releases/1.0.16/zenithcards/CALib.jar"
           }
         },
         {
