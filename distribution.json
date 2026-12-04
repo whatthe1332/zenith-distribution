@@ -11,7 +11,7 @@
       "name": "Zenith",
       "description": "Zenith Cobblemon Adventure",
       "icon": "https://i.ibb.co/Q7NH0jfb/svicon256.png",
-      "version": "1.0.16",
+      "version": "1.0.17",
       "address": "79.127.235.181:19004",
       "minecraftVersion": "1.21.1",
       "discord": {
@@ -1506,14 +1506,14 @@
           }
         },
         {
-          "id": "zenith.fabricmod:zenith_showdown_client:0.2.0+champions.7@jar",
+          "id": "zenith.fabricmod:zenith_showdown_client:0.2.0+champions.8@jar",
           "name": "Zenith Showdown Client UI - Champions",
           "type": "FabricMod",
           "artifact": {
-            "size": 10410837,
-            "MD5": "ad6c4887d85a6ec12f4cf8517b8b05bc",
-            "url": "https://pub-70acbf64dad74758a05824c97a66b1dd.r2.dev/servers/Zenith-1.21.1/releases/1.0.15/fabricmods/required/ShoLib.jar",
-            "path": "zenith/releases/1.0.15/zenith_showdown_client/ShoLib.jar"
+            "size": 10412329,
+            "MD5": "2e4618eca2c58a56867d1d3021bffb7c",
+            "url": "https://pub-70acbf64dad74758a05824c97a66b1dd.r2.dev/servers/Zenith-1.21.1/releases/1.0.17/fabricmods/required/ShoLib.jar",
+            "path": "zenith/releases/1.0.17/zenith_showdown_client/ShoLib.jar"
           }
         },
         {
@@ -1539,14 +1539,14 @@
           }
         },
         {
-          "id": "zenith.fabricmod:zenithcards:2.9.1@jar",
+          "id": "zenith.fabricmod:zenithcards:2.13.1@jar",
           "name": "Zenith Card Games Client",
           "type": "FabricMod",
           "artifact": {
-            "size": 582792,
-            "MD5": "43cabf370fdbf7a852996901606dc428",
-            "url": "https://pub-70acbf64dad74758a05824c97a66b1dd.r2.dev/servers/Zenith-1.21.1/releases/1.0.16/fabricmods/required/CALib.jar",
-            "path": "zenith/releases/1.0.16/zenithcards/CALib.jar"
+            "size": 719966,
+            "MD5": "69fa186a6625d439400732cc64a7e52e",
+            "url": "https://pub-70acbf64dad74758a05824c97a66b1dd.r2.dev/servers/Zenith-1.21.1/releases/1.0.17/fabricmods/required/CALib.jar",
+            "path": "zenith/releases/1.0.17/zenithcards/CALib.jar"
           }
         },
         {
