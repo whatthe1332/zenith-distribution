@@ -2,7 +2,7 @@
   "events": [
     {
       "id": "ou-tournament-26-9",
-      "enabled": true,
+      "enabled": false,
       "order": 1,
       "tag": "OU TOURNAMENT",
       "tagColor": "purple",
@@ -13,7 +13,7 @@
     },
     {
       "id": "fusion-launch-sale",
-      "enabled": true,
+      "enabled": false,
       "order": 2,
       "tag": "FUSION SALE",
       "tagColor": "pink",
@@ -24,7 +24,7 @@
     },
     {
       "id": "gym-victini-challenge",
-      "enabled": true,
+      "enabled": false,
       "order": 3,
       "tag": "GYM CHALLENGE",
       "tagColor": "orange",
